@@ -10,9 +10,6 @@
     "dockerfile": "Dockerfile"
   },
 	"features": {
-		"ghcr.io/devcontainers-extra/features/ruff:2": {
-			"version": "latest"
-		},
 		"ghcr.io/eitsupi/devcontainer-features/jq-likes:2": {
 			"jqVersion": "none",
 			"yqVersion": "4",
@@ -33,6 +30,7 @@
 	"customizations": {
 		"vscode": {
 			"extensions": [
+				"charliermarsh.ruff",
 				"jeff-hykin.better-dockerfile-syntax",
 				"kennylong.kubernetes-yaml-formatter"
 			]

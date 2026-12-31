@@ -48,7 +48,11 @@ If you use the same checkout both inside and outside the dev container, delete `
 You can use uv for other things in the same environment, for example to add a package to it or to run a tool without installing it:
 
     $ uv pip install --python .venv ipython
-    $ uvx ruff check reader
+    $ uvx ipython
+
+The dev container also has [ruff](https://docs.astral.sh/ruff/) installed, to check the code:
+
+    $ ruff check reader
 
 ## How to bump the version
 ### Patch 
