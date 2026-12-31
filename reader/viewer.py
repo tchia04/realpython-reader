@@ -18,14 +18,13 @@ _BLUE = u"\033[34m"
 _YELLOW = u"\033[33m"
 _MAGENTA = u"\033[35m"
 _RED = u"\033[31m"
-_BRIGHT_BLUE = u"\033[94m"
-_BRIGHT_MAGENTA = u"\033[95m"
+_ORANGE = u"\033[38;5;208m"
 
 # Prefixes with their own color, checked in order. Others use _MAGENTA
 _PREFIX_COLORS = [
     (u"quiz", _RED),
-    (u"learning path", _BRIGHT_BLUE),
-    (u"the real python podcast", _BRIGHT_MAGENTA),
+    (u"learning path", _ORANGE),
+    (u"the real python podcast", _GREEN),
 ]
 
 _CODE_INDENT = u"    "
