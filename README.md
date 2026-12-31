@@ -50,10 +50,6 @@ You can use uv for other things in the same environment, for example to add a pa
     $ uv pip install --python .venv ipython
     $ uvx ipython
 
-The dev container also has [ruff](https://docs.astral.sh/ruff/) installed, to check the code:
-
-    $ ruff check reader
-
 ## How to bump the version
 ### Patch 
 To change to automatically increment the patch version portion of the version string, 
