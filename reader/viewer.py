@@ -14,6 +14,8 @@ _RESET = u"\033[0m"
 _BOLD = u"\033[1m"
 _CYAN = u"\033[36m"
 _GREEN = u"\033[32m"
+_YELLOW = u"\033[33m"
+_MAGENTA = u"\033[35m"
 
 _CODE_INDENT = u"    "
 
@@ -60,6 +62,25 @@ def _color_article(article):  # type: (str) -> str
     return u"\n".join(lines)
 
 
+def _color_title(title):  # type: (str) -> str
+    """Add color to the text before a colon, and to episode numbers"""
+    prefix, colon, rest = title.partition(u": ")
+    if not colon:
+        prefix, rest = u"", title
+
+    # The capturing group keeps the episode numbers, at odd indices
+    def color_parts(text, *codes):  # type: (str, *str) -> str
+        parts = re.split(r"(Episode #?\d+)", text)
+        return u"".join(
+            _style(part, _YELLOW) if idx % 2
+            else _style(part, *codes) if part and codes
+            else part
+            for idx, part in enumerate(parts)
+        )
+
+    return color_parts(prefix, _MAGENTA) + colon + color_parts(rest)
+
+
 def show(article, color=False):  # type: (str, bool) -> None
     """Show one article"""
     print(_color_article(article) if color else article)
@@ -72,4 +93,6 @@ def show_list(site, titles, color=False):
     print(_style(header, _BOLD) if color else header)
     for article_id, title in enumerate(titles):
         number = u"{:>3}".format(article_id)
-        print(u"{} {}".format(_style(number, _CYAN) if color else number, title))
+        if color:
+            number, title = _style(number, _CYAN), _color_title(title)
+        print(u"{} {}".format(number, title))
