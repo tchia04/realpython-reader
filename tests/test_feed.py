@@ -65,6 +65,33 @@ def test_titles(local_feed):
     assert titles[9] == "Primer on Python Decorators"
 
 
+def test_dates(local_feed):
+    """Test that there is a date for each title"""
+    dates = feed.get_dates(url=local_feed)
+
+    assert len(dates) == len(feed.get_titles(url=local_feed))
+    assert dates[0] == "2018-09-19"
+    assert dates[2] == "2018-09-12"
+
+
+def test_article_date(local_feed):
+    """Test that the date is shown below the title of an article"""
+    lines = feed.get_article(2, url=local_feed).split("\n")
+    assert lines[:3] == ["# Logging in Python", "", "Last updated: 2018-09-12"]
+
+
+def test_missing_date(tmp_path):
+    """Test that articles without a date can be listed and read"""
+    path = tmp_path / "no_dates.xml"
+    path.write_text(
+        u'<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
+        u"<title>No date</title><summary>Text</summary></entry></feed>"
+    )
+    assert feed.get_dates(url=str(path)) == [""]
+    article = feed.get_article(0, url=str(path))
+    assert article.startswith("# No date\n\nText")
+
+
 def test_summary(local_summary_feed):
     """Test that summary feeds can be read"""
     article_id = 1
