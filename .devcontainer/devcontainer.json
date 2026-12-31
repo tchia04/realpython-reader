@@ -10,7 +10,7 @@
     "dockerfile": "Dockerfile"
   },
 	"features": {
-		"ghcr.io/devcontainers-contrib/features/ruff:2": {
+		"ghcr.io/devcontainers-extra/features/ruff:2": {
 			"version": "latest"
 		},
 		"ghcr.io/eitsupi/devcontainer-features/jq-likes:2": {
@@ -29,7 +29,7 @@
 	// "forwardPorts": [],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "pip3 install --user -r requirements.txt",
+	"postCreateCommand": "pip3 install --user -r requirements.txt -e .",
 	"customizations": {
 		"vscode": {
 			"extensions": [
