@@ -21,3 +21,12 @@ upload_pypi:
 setup-uv:
 	uv venv --allow-existing .venv
 	uv pip install --python .venv -r requirements.txt
+
+install-with-uv:
+	uv pip install ././dist/realpython_reader_tchia-1.3.1-py3-none-any.whl
+
+run:
+	realpython
+
+all: setup-uv build install-with-uv run
+
