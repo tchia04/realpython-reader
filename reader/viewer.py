@@ -1,36 +1,32 @@
 """Functions for displaying the Real Python feed"""
 
-# Support Python 2
-from __future__ import print_function
-
 # Standard library imports
 import os
 import re
 import sys
-from typing import List, Optional  # noqa
 
 # ANSI escape codes
-_RESET = u"\033[0m"
-_BOLD = u"\033[1m"
-_CYAN = u"\033[36m"
-_GREEN = u"\033[32m"
-_BLUE = u"\033[34m"
-_YELLOW = u"\033[33m"
-_MAGENTA = u"\033[35m"
-_RED = u"\033[31m"
-_ORANGE = u"\033[38;5;208m"
+_RESET = "\033[0m"
+_BOLD = "\033[1m"
+_CYAN = "\033[36m"
+_GREEN = "\033[32m"
+_BLUE = "\033[34m"
+_YELLOW = "\033[33m"
+_MAGENTA = "\033[35m"
+_RED = "\033[31m"
+_ORANGE = "\033[38;5;208m"
 
 # Prefixes with their own color, checked in order. Others use _MAGENTA
 _PREFIX_COLORS = [
-    (u"quiz", _RED),
-    (u"learning path", _ORANGE),
-    (u"the real python podcast", _GREEN),
+    ("quiz", _RED),
+    ("learning path", _ORANGE),
+    ("the real python podcast", _GREEN),
 ]
 
-_CODE_INDENT = u"    "
+_CODE_INDENT = "    "
 
 
-def use_color():  # type: () -> bool
+def use_color() -> bool:
     """Check if color should be used when writing to stdout"""
     # See https://no-color.org/
     if os.environ.get("NO_COLOR") or os.environ.get("TERM") == "dumb":
@@ -38,17 +34,17 @@ def use_color():  # type: () -> bool
     return sys.stdout.isatty()
 
 
-def _style(text, *codes):  # type: (str, *str) -> str
+def _style(text: str, *codes: str) -> str:
     """Wrap text in ANSI escape codes"""
-    return u"{}{}{}".format(u"".join(codes), text, _RESET)
+    return f"{''.join(codes)}{text}{_RESET}"
 
 
-def _color_article(article):  # type: (str) -> str
+def _color_article(article: str) -> str:
     """Add color to headings and code blocks in an article"""
     lines = []
     in_heading = in_code = False
 
-    for line in article.split(u"\n"):
+    for line in article.split("\n"):
         is_blank = not line.strip()
 
         # html2text starts code blocks with an indented, but otherwise empty,
@@ -69,22 +65,22 @@ def _color_article(article):  # type: (str) -> str
         else:
             lines.append(line)
 
-    return u"\n".join(lines)
+    return "\n".join(lines)
 
 
-def _color_title(title):  # type: (str) -> str
+def _color_title(title: str) -> str:
     """Add color to the text before a colon, and to episode numbers
 
     Quizzes, learning paths and the podcast each get their own color
     """
-    prefix, colon, rest = title.partition(u": ")
+    prefix, colon, rest = title.partition(": ")
     if not colon:
-        prefix, rest = u"", title
+        prefix, rest = "", title
 
     # The capturing group keeps the episode numbers, at odd indices
-    def color_parts(text, *codes):  # type: (str, *str) -> str
+    def color_parts(text: str, *codes: str) -> str:
         parts = re.split(r"(Episode #?\d+)", text)
-        return u"".join(
+        return "".join(
             _style(part, _YELLOW) if idx % 2
             else _style(part, *codes) if part and codes
             else part
@@ -98,21 +94,25 @@ def _color_title(title):  # type: (str) -> str
     return color_parts(prefix, prefix_color) + colon + color_parts(rest)
 
 
-def show(article, color=False):  # type: (str, bool) -> None
+def show(article: str, color: bool = False) -> None:
     """Show one article"""
     print(_color_article(article) if color else article)
 
 
-def show_list(site, titles, color=False, dates=None):
-    # type: (str, List[str], bool, Optional[List[str]]) -> None
+def show_list(
+    site: str,
+    titles: list[str],
+    color: bool = False,
+    dates: list[str] | None = None,
+) -> None:
     """Show list of articles, with the date of each article if given"""
-    header = u"The latest tutorials from {}".format(site)
+    header = f"The latest tutorials from {site}"
     print(_style(header, _BOLD) if color else header)
     for article_id, title in enumerate(titles):
-        number = u"{:>3}".format(article_id)
+        number = f"{article_id:>3}"
         # Pad missing dates, so that the titles line up
-        date = u"{:<10}".format(dates[article_id]) if dates else u""
+        date = f"{dates[article_id]:<10}" if dates else ""
         if color:
             number, title = _style(number, _CYAN), _color_title(title)
             date = _style(date, _BLUE) if date.strip() else date
-        print(u" ".join([number, date, title] if date else [number, title]))
+        print(" ".join([number, date, title] if date else [number, title]))

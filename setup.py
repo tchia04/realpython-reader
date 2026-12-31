@@ -24,13 +24,12 @@ setup(
     classifiers=[
         "License :: OSI Approved :: MIT License",
         "Programming Language :: Python",
-        "Programming Language :: Python :: 2",
         "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
     ],
+    python_requires=">=3.11",
     packages=["reader"],
     include_package_data=True,
-    install_requires=[
-        "feedparser", "html2text", "importlib_resources", "typing"
-    ],
+    install_requires=["feedparser", "html2text"],
     entry_points={"console_scripts": ["realpython=reader.__main__:main"]},
 )

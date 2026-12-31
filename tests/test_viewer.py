@@ -11,7 +11,7 @@ from reader import __main__ as main_module
 from reader import feed
 from reader import viewer
 
-ESC = u"\033["
+ESC = "\033["
 
 
 class FakeStdout:
@@ -35,9 +35,9 @@ def color_env(monkeypatch):
 @pytest.fixture
 def fake_feed(monkeypatch):
     """Avoid downloading the feed from web"""
-    monkeypatch.setattr(feed, "get_site", lambda url: u"Real Python")
-    monkeypatch.setattr(feed, "get_titles", lambda url: [u"pathlib"])
-    monkeypatch.setattr(feed, "get_dates", lambda url: [u"2018-09-19"])
+    monkeypatch.setattr(feed, "get_site", lambda url: "Real Python")
+    monkeypatch.setattr(feed, "get_titles", lambda url: ["pathlib"])
+    monkeypatch.setattr(feed, "get_dates", lambda url: ["2018-09-19"])
 
 
 #
@@ -75,101 +75,101 @@ def test_show_list(capsys):
 
 def test_plain_by_default(capsys):
     """Test that no color codes are added unless asked for"""
-    viewer.show(u"# Title\n\n    \n    code")
-    viewer.show_list(u"Real Python", [u"pathlib"])
+    viewer.show("# Title\n\n    \n    code")
+    viewer.show_list("Real Python", ["pathlib"])
     assert ESC not in capsys.readouterr()[0]
 
 
 def test_show_list_dates(capsys):
     """Test that dates are shown, and that titles line up if one is missing"""
-    viewer.show_list(u"Real Python", [u"a", u"b"], dates=[u"2018-09-19", u""])
-    lines = capsys.readouterr()[0].split(u"\n")
-    assert lines[1] == u"  0 2018-09-19 a"
-    assert lines[2] == u"  1            b"
+    viewer.show_list("Real Python", ["a", "b"], dates=["2018-09-19", ""])
+    lines = capsys.readouterr()[0].split("\n")
+    assert lines[1] == "  0 2018-09-19 a"
+    assert lines[2] == "  1            b"
 
 
 def test_show_list_dates_color(capsys):
     """Test that dates are colored, but missing dates are not"""
-    dates = [u"2018-09-19", u""]
-    viewer.show_list(u"Real Python", [u"a", u"b"], dates=dates, color=True)
-    lines = capsys.readouterr()[0].split(u"\n")
-    assert lines[1] == u"\033[36m  0\033[0m \033[34m2018-09-19\033[0m a"
-    assert lines[2] == u"\033[36m  1\033[0m            b"
+    dates = ["2018-09-19", ""]
+    viewer.show_list("Real Python", ["a", "b"], dates=dates, color=True)
+    lines = capsys.readouterr()[0].split("\n")
+    assert lines[1] == "\033[36m  0\033[0m \033[34m2018-09-19\033[0m a"
+    assert lines[2] == "\033[36m  1\033[0m            b"
 
 
 def test_main_shows_dates(fake_feed, capsys, monkeypatch):
     """Test that the command line program lists dates"""
     monkeypatch.setattr(sys, "argv", ["realpython", "--no-color"])
     main_module.main()
-    assert u"  0 2018-09-19 pathlib" in capsys.readouterr()[0]
+    assert "  0 2018-09-19 pathlib" in capsys.readouterr()[0]
 
 
 def test_show_list_color(capsys):
     """Test that header and numbers are colored, and simple titles are not"""
-    viewer.show_list(u"Real Python", [u"pathlib"], color=True)
-    lines = capsys.readouterr()[0].split(u"\n")
-    assert lines[0] == u"\033[1mThe latest tutorials from Real Python\033[0m"
-    assert lines[1] == u"\033[36m  0\033[0m pathlib"
+    viewer.show_list("Real Python", ["pathlib"], color=True)
+    lines = capsys.readouterr()[0].split("\n")
+    assert lines[0] == "\033[1mThe latest tutorials from Real Python\033[0m"
+    assert lines[1] == "\033[36m  0\033[0m pathlib"
 
 
 @pytest.mark.parametrize(
     "title, expected",
     [
-        (u"Logging in Python", u"Logging in Python"),
-        (u"Code Quality: Tools", u"\033[35mCode Quality\033[0m: Tools"),
-        (u"A: B: C", u"\033[35mA\033[0m: B: C"),
-        (u"Meet at 12:30", u"Meet at 12:30"),
+        ("Logging in Python", "Logging in Python"),
+        ("Code Quality: Tools", "\033[35mCode Quality\033[0m: Tools"),
+        ("A: B: C", "\033[35mA\033[0m: B: C"),
+        ("Meet at 12:30", "Meet at 12:30"),
         (
-            u"The Podcast \u2013 Episode #12: News",
-            u"\033[35mThe Podcast \u2013 \033[0m\033[33mEpisode #12\033[0m: News",
+            "The Podcast \u2013 Episode #12: News",
+            "\033[35mThe Podcast \u2013 \033[0m\033[33mEpisode #12\033[0m: News",
         ),
-        (u"Quiz: Pathlib", u"\033[31mQuiz\033[0m: Pathlib"),
+        ("Quiz: Pathlib", "\033[31mQuiz\033[0m: Pathlib"),
         (
-            u"Learning Path: Python Basics",
-            u"\033[38;5;208mLearning Path\033[0m: Python Basics",
+            "Learning Path: Python Basics",
+            "\033[38;5;208mLearning Path\033[0m: Python Basics",
         ),
         (
-            u"The Real Python Podcast \u2013 Episode #12: News",
-            u"\033[32mThe Real Python Podcast \u2013 \033[0m"
-            u"\033[33mEpisode #12\033[0m: News",
+            "The Real Python Podcast \u2013 Episode #12: News",
+            "\033[32mThe Real Python Podcast \u2013 \033[0m"
+            "\033[33mEpisode #12\033[0m: News",
         ),
-        (u"Episode 12", u"\033[33mEpisode 12\033[0m"),
+        ("Episode 12", "\033[33mEpisode 12\033[0m"),
     ],
 )
 def test_title_color(title, expected, capsys):
     """Test that text before a colon and episode numbers are colored"""
-    viewer.show_list(u"Real Python", [title], color=True)
-    line = capsys.readouterr()[0].split(u"\n")[1]
-    assert line == u"\033[36m  0\033[0m " + expected
+    viewer.show_list("Real Python", [title], color=True)
+    line = capsys.readouterr()[0].split("\n")[1]
+    assert line == "\033[36m  0\033[0m " + expected
 
 
 def test_show_color(capsys):
     """Test that only headings and code blocks are colored"""
     article = [
-        u"## A long heading",
-        u"that wraps",
-        u"",
-        u"Text",
-        u"",
-        u"  * Item",
-        u"",
-        u"     * Nested item",
-        u"",
-        u"    ",
-        u"    # Comment",
-        u"    code",
-        u"    ",
-        u"",
-        u"More text",
+        "## A long heading",
+        "that wraps",
+        "",
+        "Text",
+        "",
+        "  * Item",
+        "",
+        "     * Nested item",
+        "",
+        "    ",
+        "    # Comment",
+        "    code",
+        "    ",
+        "",
+        "More text",
     ]
-    viewer.show(u"\n".join(article), color=True)
-    lines = capsys.readouterr()[0].split(u"\n")
+    viewer.show("\n".join(article), color=True)
+    lines = capsys.readouterr()[0].split("\n")
 
     expected = list(article)
     for idx in (0, 1):
-        expected[idx] = u"\033[1m\033[36m" + article[idx] + u"\033[0m"
+        expected[idx] = "\033[1m\033[36m" + article[idx] + "\033[0m"
     for idx in (10, 11):
-        expected[idx] = u"\033[32m" + article[idx] + u"\033[0m"
+        expected[idx] = "\033[32m" + article[idx] + "\033[0m"
     assert lines[:-1] == expected
 
 
@@ -200,15 +200,15 @@ def test_no_color_option(args, colored, fake_feed, capsys, monkeypatch):
 @pytest.fixture
 def run_main(monkeypatch, capsys):
     """Run the program on a feed with three articles, and return its output"""
-    titles = [u"pathlib", u"decorators", u"sets"]
-    dates = [u"2018-09-19", u"2018-09-17", u"2018-09-12"]
-    monkeypatch.setattr(feed, "get_site", lambda url: u"Real Python")
+    titles = ["pathlib", "decorators", "sets"]
+    dates = ["2018-09-19", "2018-09-17", "2018-09-12"]
+    monkeypatch.setattr(feed, "get_site", lambda url: "Real Python")
     monkeypatch.setattr(feed, "get_titles", lambda url: titles)
     monkeypatch.setattr(feed, "get_dates", lambda url: dates)
     monkeypatch.setattr(
         feed,
         "get_article",
-        lambda article_id, links, url: u"{} {}".format(article_id, links),
+        lambda article_id, links, url: "{} {}".format(article_id, links),
     )
 
     def run(*args):
@@ -233,9 +233,9 @@ def test_number_option(args, count, run_main):
     """Test that --number limits the list, and that all are listed without"""
     stdout, stderr = run_main(*args)
     expected = [
-        u"  0 2018-09-19 pathlib",
-        u"  1 2018-09-17 decorators",
-        u"  2 2018-09-12 sets",
+        "  0 2018-09-19 pathlib",
+        "  1 2018-09-17 decorators",
+        "  2 2018-09-12 sets",
     ]
     assert stdout.splitlines()[1:] == expected[:count]
     assert stderr == ""
@@ -265,10 +265,10 @@ def test_invalid_options(args, run_main, capsys):
 @pytest.mark.parametrize(
     "args, expected",
     [
-        (["2"], u"2 False\n"),
-        (["-n", "1", "2"], u"2 False\n"),
-        (["2", "-n", "1"], u"2 False\n"),
-        (["-l", "0", "2"], u"0 True\n2 True\n"),
+        (["2"], "2 False\n"),
+        (["-n", "1", "2"], "2 False\n"),
+        (["2", "-n", "1"], "2 False\n"),
+        (["-l", "0", "2"], "0 True\n2 True\n"),
     ],
 )
 def test_article_ids(args, expected, run_main):

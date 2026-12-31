@@ -61,7 +61,7 @@ You can install the Real Python Feed Reader from [PyPI](https://pypi.org/project
 
     pip install realpython-reader
 
-The reader is supported on Python 2.7, as well as Python 3.4 and above.
+The reader requires Python 3.11 or above.
 
 ## How to use
 
