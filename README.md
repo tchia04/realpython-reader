@@ -92,6 +92,16 @@ The Real Python Feed Reader is a command line application, named `realpython`. T
 
 The date next to each tutorial is when Real Python last updated it (in UTC). It is also shown at the top of the tutorial when you read it.
 
+All tutorials in the feed are listed. Use the `-n` (or `--number`) option to list only the latest ones:
+
+    $ realpython -n 3
+    The latest tutorials from Real Python (https://realpython.com/)
+      0 2018-09-19 Absolute vs Relative Imports in Python
+      1 2018-09-17 Top 10 Must-Watch PyCon Talks
+      2 2018-09-12 Logging in Python
+
+You can't list more tutorials than the feed contains.
+
 To read one particular tutorial, call the program with the numerical ID of the tutorial as a parameter:
 
     $ realpython 0
