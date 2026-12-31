@@ -8,20 +8,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Commits whose message contains `Bump version` skip that workflow. Do not use the phrase in ordinary commit messages.
 - Do not bump the version by hand as part of a change. The workflow keeps it in step across `.bumpversion.cfg`, `setup.py`, `reader/__init__.py` and `reader/__main__.py`. The bump size is the `part:` setting in the workflow (normally `patch`).
 - Publishing a GitHub release also uploads to PyPI (`python-publish.yml`).
-- No active workflow runs the tests: the Pylint and Conda/pytest workflows are disabled on GitHub. Run the tests locally before you push.
+- No active workflow runs the tests: the Pylint and Conda/pytest workflows are disabled on GitHub. Run `make test` locally before you push.
 - `make upload_pypi` and `make upload_test_pypi` upload for real. Do not run them unless asked.
 
 ## Commands
 
-`requirements.txt` holds only release tools (bump2version, build, twine). It does not install the package, its runtime dependencies or pytest, so after `make setup-uv` also run:
+`make test` is all you need to run the tests: it creates `.venv` if needed, installs the package (editable) and pytest in it, and runs the whole suite. `requirements.txt` holds only release tools (bump2version, build, twine), which `make setup-uv` installs in the same `.venv`; it does not install the package, its runtime dependencies or pytest.
 
 ```bash
-uv pip install --python .venv -e . pytest
-```
-
-```bash
-.venv/bin/python -m pytest                                  # all tests
-.venv/bin/python -m pytest tests/test_feed.py::test_dates   # one test
+make test                                                   # set up .venv and run all tests
+.venv/bin/python -m pytest tests/test_feed.py::test_dates   # one test (after make test)
 .venv/bin/python -m reader                                  # list tutorials (uses the network)
 .venv/bin/python -m reader 0                                # read the latest tutorial
 make build                                                  # build into dist/ (needs .venv activated)

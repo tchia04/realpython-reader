@@ -26,6 +26,16 @@ Check the pypi package at
 
 https://pypi.org/project/realpython-reader-tchia/
 
+## How to run the tests
+
+You need [uv](https://docs.astral.sh/uv/) installed. To run all the tests:
+
+    $ make test
+
+This creates a virtual environment in `.venv` if there isn't one, installs the package and pytest in it, and runs the tests. After that, you can run a single test with:
+
+    $ .venv/bin/python -m pytest tests/test_feed.py::test_dates
+
 ## How to bump the version
 ### Patch 
 To change to automatically increment the patch version portion of the version string, 
