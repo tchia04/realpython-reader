@@ -28,13 +28,27 @@ https://pypi.org/project/realpython-reader-tchia/
 
 ## How to run the tests
 
-You need [uv](https://docs.astral.sh/uv/) installed. To run all the tests:
+The dev container comes with [uv](https://docs.astral.sh/uv/) and pytest installed, and with this package installed in editable mode, so you can run the tests in its terminal right away:
+
+    $ pytest                                  # all the tests
+    $ pytest tests/test_feed.py::test_dates   # a single test
+
+If you opened the dev container before uv and pytest were added to it, press command-shift-p and run "Dev Containers: Rebuild Container" first.
+
+You can also run the tests in a separate virtual environment. This works outside the dev container too, but there you need to install uv yourself:
 
     $ make test
 
 This creates a virtual environment in `.venv` if there isn't one, installs the package and pytest in it, and runs the tests. After that, you can run a single test with:
 
     $ .venv/bin/python -m pytest tests/test_feed.py::test_dates
+
+If you use the same checkout both inside and outside the dev container, delete `.venv` when you switch, because a virtual environment only works on the system that created it.
+
+You can use uv for other things in the same environment, for example to add a package to it or to run a tool without installing it:
+
+    $ uv pip install --python .venv ipython
+    $ uvx ruff check reader
 
 ## How to bump the version
 ### Patch 
