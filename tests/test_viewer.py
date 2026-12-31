@@ -80,11 +80,32 @@ def test_plain_by_default(capsys):
 
 
 def test_show_list_color(capsys):
-    """Test that header and numbers are colored, and titles are not"""
+    """Test that header and numbers are colored, and simple titles are not"""
     viewer.show_list(u"Real Python", [u"pathlib"], color=True)
     lines = capsys.readouterr()[0].split(u"\n")
     assert lines[0] == u"\033[1mThe latest tutorials from Real Python\033[0m"
     assert lines[1] == u"\033[36m  0\033[0m pathlib"
+
+
+@pytest.mark.parametrize(
+    "title, expected",
+    [
+        (u"Logging in Python", u"Logging in Python"),
+        (u"Code Quality: Tools", u"\033[35mCode Quality\033[0m: Tools"),
+        (u"A: B: C", u"\033[35mA\033[0m: B: C"),
+        (u"Meet at 12:30", u"Meet at 12:30"),
+        (
+            u"The Podcast \u2013 Episode #12: News",
+            u"\033[35mThe Podcast \u2013 \033[0m\033[33mEpisode #12\033[0m: News",
+        ),
+        (u"Episode 12", u"\033[33mEpisode 12\033[0m"),
+    ],
+)
+def test_title_color(title, expected, capsys):
+    """Test that text before a colon and episode numbers are colored"""
+    viewer.show_list(u"Real Python", [title], color=True)
+    line = capsys.readouterr()[0].split(u"\n")[1]
+    assert line == u"\033[36m  0\033[0m " + expected
 
 
 def test_show_color(capsys):
