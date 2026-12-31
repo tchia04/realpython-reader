@@ -2,9 +2,11 @@
 setup:
 	pip install -r requirements.txt
 
+# 
 build:
 	python3 -m build
 
+#
 check:
 	twine check dist/*
 
