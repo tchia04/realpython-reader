@@ -108,6 +108,12 @@ To read one particular tutorial, call the program with the numerical ID of the t
 
     [... The full text of the article ...]
 
+The output is colored when it is shown in a terminal. Use the `--no-color` option, or set the `NO_COLOR` environment variable, to turn this off:
+
+    $ realpython --no-color
+
+Output that is piped or redirected to a file is never colored.
+
 You can also call the Real Python Feed Reader in your own Python code, by importing from the `reader` package:
 
     >>> from reader import feed

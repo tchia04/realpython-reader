@@ -24,6 +24,7 @@ Available options are:
 
     -h, --help         Show this help
     -l, --show-links   Show links in text
+    --no-color         Do not use color in the output
 
 
 Contact:
@@ -64,6 +65,9 @@ def main():  # type: () -> None
     # Should links be shown in the text
     show_links = "-l" in opts or "--show-links" in opts
 
+    # Use color in terminals, unless the user has turned it off
+    color = "--no-color" not in opts and viewer.use_color()
+
     # Get URL from config file
     url = reader.URL
 
@@ -71,13 +75,13 @@ def main():  # type: () -> None
     if args:
         for article_id in args:
             article = feed.get_article(article_id, links=show_links, url=url)
-            viewer.show(article)
+            viewer.show(article, color=color)
 
     # No ID is given, show list of articles
     else:
         site = feed.get_site(url=url)
         titles = feed.get_titles(url=url)
-        viewer.show_list(site, titles)
+        viewer.show_list(site, titles, color=color)
 
 
 if __name__ == "__main__":
