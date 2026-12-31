@@ -185,3 +185,87 @@ def test_no_color_option(args, colored, fake_feed, capsys, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["realpython"] + args)
     main_module.main()
     assert (ESC in capsys.readouterr()[0]) == colored
+
+
+@pytest.fixture
+def run_main(monkeypatch, capsys):
+    """Run the program on a feed with three articles, and return its output"""
+    titles = [u"pathlib", u"decorators", u"sets"]
+    dates = [u"2018-09-19", u"2018-09-17", u"2018-09-12"]
+    monkeypatch.setattr(feed, "get_site", lambda url: u"Real Python")
+    monkeypatch.setattr(feed, "get_titles", lambda url: titles)
+    monkeypatch.setattr(feed, "get_dates", lambda url: dates)
+    monkeypatch.setattr(
+        feed,
+        "get_article",
+        lambda article_id, links, url: u"{} {}".format(article_id, links),
+    )
+
+    def run(*args):
+        monkeypatch.setattr(sys, "argv", ["realpython"] + list(args))
+        main_module.main()
+        return capsys.readouterr()
+
+    return run
+
+
+@pytest.mark.parametrize(
+    "args, count",
+    [
+        ([], 3),
+        (["-n", "2"], 2),
+        (["-n2"], 2),
+        (["--number", "1"], 1),
+        (["--number=3"], 3),
+    ],
+)
+def test_number_option(args, count, run_main):
+    """Test that --number limits the list, and that all are listed without"""
+    stdout, stderr = run_main(*args)
+    expected = [
+        u"  0 2018-09-19 pathlib",
+        u"  1 2018-09-17 decorators",
+        u"  2 2018-09-12 sets",
+    ]
+    assert stdout.splitlines()[1:] == expected[:count]
+    assert stderr == ""
+
+
+def test_number_larger_than_feed(run_main):
+    """Test that everything is listed, with a note, if too many are asked for"""
+    stdout, stderr = run_main("-n", "100")
+    assert len(stdout.splitlines()) == 4
+    assert "Only 3 tutorials" in stderr
+
+
+@pytest.mark.parametrize(
+    "args",
+    [["-n", "0"], ["-n", "-5"], ["-n", "ten"], ["-n"], ["--colour"], ["-1"]],
+)
+def test_invalid_options(args, run_main, capsys):
+    """Test that invalid numbers and unknown options give an error"""
+    with pytest.raises(SystemExit) as error:
+        run_main(*args)
+    assert error.value.code == 2
+    stdout, stderr = capsys.readouterr()
+    assert stdout == ""
+    assert "error:" in stderr
+
+
+@pytest.mark.parametrize(
+    "args, expected",
+    [
+        (["2"], u"2 False\n"),
+        (["-n", "1", "2"], u"2 False\n"),
+        (["2", "-n", "1"], u"2 False\n"),
+        (["-l", "0", "2"], u"0 True\n2 True\n"),
+    ],
+)
+def test_article_ids(args, expected, run_main):
+    """Test that articles are shown by ID, also together with --number"""
+    assert run_main(*args) == (expected, "")
+
+
+def test_help(run_main):
+    """Test that the module docstring is shown as help"""
+    assert run_main("--help")[0] == main_module.__doc__ + "\n"
