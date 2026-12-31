@@ -3,4 +3,4 @@ FROM mcr.microsoft.com/devcontainers/python:3-3.14-bookworm
 #COPY . .
 #RUN npm install
 RUN apt-get update && apt-get install -y dnsutils
-RUN pip3 install --no-cache-dir uv pytest ruff
+RUN pip3 install --no-cache-dir uv pytest

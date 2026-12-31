@@ -23,7 +23,7 @@ make test                                                   # set up .venv and r
 make build                                                  # build into dist/ (needs .venv activated)
 ```
 
-The dev container's `.devcontainer/Dockerfile` installs uv, pytest and ruff, and its `postCreateCommand` installs the release tools and the package (editable), all for the container's own Python. In it, plain `pytest` and `realpython` work without `.venv`; `make test` works there too. Outside it, uv must already be installed for `make test`.
+The dev container's `.devcontainer/Dockerfile` installs uv and pytest, and its `postCreateCommand` installs the release tools and the package (editable), all for the container's own Python. In it, plain `pytest` and `realpython` work without `.venv`; `make test` works there too. Outside it, uv must already be installed for `make test`.
 
 `make install-with-uv` has the wheel's version hardcoded in the Makefile, so it goes stale after a version bump. `make all` depends on it.
 
