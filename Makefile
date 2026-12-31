@@ -22,6 +22,13 @@ setup-uv:
 	uv venv --allow-existing .venv
 	uv pip install --python .venv -r requirements.txt
 
+# install the package and pytest in .venv, then run the tests
+.PHONY: test
+test:
+	uv venv --allow-existing .venv
+	uv pip install --python .venv -e . pytest
+	.venv/bin/python -m pytest
+
 install-with-uv:
 	uv pip install ././dist/realpython_reader_tchia-1.3.1-py3-none-any.whl
 
