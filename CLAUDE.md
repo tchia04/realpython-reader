@@ -41,5 +41,5 @@ A new option needs handling in `main()` and a line in the module docstring of `_
 
 ## Conventions
 
-- The package still claims Python 2.7 support. In `reader/`, keep type comments instead of annotations, `u""` literals, and `.format()` instead of f-strings, even where pylint suggests otherwise.
+- The package requires Python 3.11 or above (`python_requires` in `setup.py`). Use type annotations and f-strings; there is no Python 2 compatibility code.
 - Tests must not use the network. Pass the XML fixtures in `tests/` as `url`, or patch the `feed` functions as the `fake_feed` fixture in `tests/test_viewer.py` does.

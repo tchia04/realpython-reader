@@ -50,9 +50,6 @@ Version:
 
 - realpython-reader v1.3.1
 """
-# Support Python 2
-from __future__ import print_function
-
 # Standard library imports
 import argparse
 import sys
@@ -63,19 +60,19 @@ from reader import feed
 from reader import viewer
 
 
-def _positive_int(text):  # type: (str) -> int
+def _positive_int(text: str) -> int:
     """Convert command line text to an integer that is at least 1"""
     try:
         number = int(text)
     except ValueError:
         number = 0
     if number < 1:
-        msg = "{!r} is not a whole number of 1 or more".format(text)
+        msg = f"{text!r} is not a whole number of 1 or more"
         raise argparse.ArgumentTypeError(msg)
     return number
 
 
-def _parse_args():  # type: () -> argparse.Namespace
+def _parse_args() -> argparse.Namespace:
     """Parse the command line"""
     # The module docstring is used as help, instead of the one from argparse
     parser = argparse.ArgumentParser(
@@ -89,18 +86,17 @@ def _parse_args():  # type: () -> argparse.Namespace
     parser.add_argument("-n", "--number", type=_positive_int)
     parser.add_argument("--no-color", action="store_true")
 
-    # Allow options between IDs, where Python supports it (3.7 and above)
-    parse = getattr(parser, "parse_intermixed_args", parser.parse_args)
-    args = parse()
+    # Allow options between IDs
+    args = parser.parse_intermixed_args()
 
     # argparse sees negative numbers as IDs, but they are mistyped options
     for article_id in args.ids:
         if article_id.startswith("-"):
-            parser.error("unrecognized arguments: {}".format(article_id))
+            parser.error(f"unrecognized arguments: {article_id}")
     return args
 
 
-def main():  # type: () -> None
+def main() -> None:
     """Read the Real Python article feed"""
     args = _parse_args()
 
@@ -134,8 +130,8 @@ def main():  # type: () -> None
 
         # Use stderr, so that the note is not part of piped output
         if args.number is not None and args.number > len(titles):
-            msg = "Note: Only {} tutorials are available in the feed"
-            print(msg.format(len(titles)), file=sys.stderr)
+            msg = f"Note: Only {len(titles)} tutorials are available in the feed"
+            print(msg, file=sys.stderr)
 
 
 if __name__ == "__main__":

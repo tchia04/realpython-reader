@@ -84,8 +84,8 @@ def test_missing_date(tmp_path):
     """Test that articles without a date can be listed and read"""
     path = tmp_path / "no_dates.xml"
     path.write_text(
-        u'<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
-        u"<title>No date</title><summary>Text</summary></entry></feed>"
+        '<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
+        "<title>No date</title><summary>Text</summary></entry></feed>"
     )
     assert feed.get_dates(url=str(path)) == [""]
     article = feed.get_article(0, url=str(path))

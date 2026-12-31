@@ -1,7 +1,6 @@
 """Interact with the Real Python feed"""
 # Standard library imports
 import time
-from typing import Dict, List  # noqa
 
 # Third party imports
 import feedparser
@@ -10,38 +9,39 @@ import html2text
 # Reader imports
 from reader import URL
 
-_CACHED_FEEDS = dict()  # type: Dict[str, feedparser.FeedParserDict]
+_CACHED_FEEDS: dict[str, feedparser.FeedParserDict] = {}
 
 
-def _feed(url=URL):  # type: (str) -> feedparser.FeedParserDict
+def _feed(url: str = URL) -> feedparser.FeedParserDict:
     """Cache contents of the feed, so it's only read once"""
     if url not in _CACHED_FEEDS:
         _CACHED_FEEDS[url] = feedparser.parse(url)
     return _CACHED_FEEDS[url]
 
 
-def get_site(url=URL):  # type: (str) -> str
+def get_site(url: str = URL) -> str:
     """Get name and link to web site of the feed"""
     info = _feed(url).feed
-    return u"{info.title} ({info.link})".format(info=info)
+    return f"{info.title} ({info.link})"
 
 
-def _date(article):  # type: (feedparser.FeedParserDict) -> str
+def _date(article: feedparser.FeedParserDict) -> str:
     """Get date (UTC) an article was last updated, empty if it's unknown"""
     updated = article.get("updated_parsed")
     return time.strftime("%Y-%m-%d", updated) if updated else ""
 
 
-def get_article(article_id, links=False, url=URL):
-    # type: (str, bool, str) -> str
+def get_article(
+    article_id: str, links: bool = False, url: str = URL
+) -> str:
     """Get article from feed with the given ID"""
     articles = _feed(url).entries
     try:
         article = articles[int(article_id)]
     except (IndexError, ValueError):
         max_id = len(articles) - 1
-        msg = "Unknown article ID, use ID from 0 to {}".format(max_id)
-        raise SystemExit("Error: {}".format(msg))
+        msg = f"Unknown article ID, use ID from 0 to {max_id}"
+        raise SystemExit(f"Error: {msg}")
 
     # Get article as HTML
     try:
@@ -56,18 +56,18 @@ def get_article(article_id, links=False, url=URL):
 
     # Show when the article was last updated below the title
     date = _date(article)
-    updated = u"Last updated: {}\n\n".format(date) if date else u""
+    updated = f"Last updated: {date}\n\n" if date else ""
 
-    return u"# {}\n\n{}{}".format(article.title, updated, text)
+    return f"# {article.title}\n\n{updated}{text}"
 
 
-def get_titles(url=URL):  # type: (str) -> List[str]
+def get_titles(url: str = URL) -> list[str]:
     """List titles in feed"""
     articles = _feed(url).entries
     return [a.title for a in articles]
 
 
-def get_dates(url=URL):  # type: (str) -> List[str]
+def get_dates(url: str = URL) -> list[str]:
     """List dates the articles in feed were last updated, as YYYY-MM-DD"""
     articles = _feed(url).entries
     return [_date(a) for a in articles]
