@@ -126,11 +126,11 @@ def test_show_list_color(capsys):
         (u"Quiz: Pathlib", u"\033[31mQuiz\033[0m: Pathlib"),
         (
             u"Learning Path: Python Basics",
-            u"\033[94mLearning Path\033[0m: Python Basics",
+            u"\033[38;5;208mLearning Path\033[0m: Python Basics",
         ),
         (
             u"The Real Python Podcast \u2013 Episode #12: News",
-            u"\033[95mThe Real Python Podcast \u2013 \033[0m"
+            u"\033[32mThe Real Python Podcast \u2013 \033[0m"
             u"\033[33mEpisode #12\033[0m: News",
         ),
         (u"Episode 12", u"\033[33mEpisode 12\033[0m"),
