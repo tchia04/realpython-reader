@@ -17,6 +17,16 @@ _GREEN = u"\033[32m"
 _BLUE = u"\033[34m"
 _YELLOW = u"\033[33m"
 _MAGENTA = u"\033[35m"
+_RED = u"\033[31m"
+_BRIGHT_BLUE = u"\033[94m"
+_BRIGHT_MAGENTA = u"\033[95m"
+
+# Prefixes with their own color, checked in order. Others use _MAGENTA
+_PREFIX_COLORS = [
+    (u"quiz", _RED),
+    (u"learning path", _BRIGHT_BLUE),
+    (u"the real python podcast", _BRIGHT_MAGENTA),
+]
 
 _CODE_INDENT = u"    "
 
@@ -64,7 +74,10 @@ def _color_article(article):  # type: (str) -> str
 
 
 def _color_title(title):  # type: (str) -> str
-    """Add color to the text before a colon, and to episode numbers"""
+    """Add color to the text before a colon, and to episode numbers
+
+    Quizzes, learning paths and the podcast each get their own color
+    """
     prefix, colon, rest = title.partition(u": ")
     if not colon:
         prefix, rest = u"", title
@@ -79,7 +92,11 @@ def _color_title(title):  # type: (str) -> str
             for idx, part in enumerate(parts)
         )
 
-    return color_parts(prefix, _MAGENTA) + colon + color_parts(rest)
+    lowered = prefix.lower()
+    prefix_color = next(
+        (c for key, c in _PREFIX_COLORS if lowered.startswith(key)), _MAGENTA
+    )
+    return color_parts(prefix, prefix_color) + colon + color_parts(rest)
 
 
 def show(article, color=False):  # type: (str, bool) -> None
