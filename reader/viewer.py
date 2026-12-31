@@ -7,13 +7,14 @@ from __future__ import print_function
 import os
 import re
 import sys
-from typing import List  # noqa
+from typing import List, Optional  # noqa
 
 # ANSI escape codes
 _RESET = u"\033[0m"
 _BOLD = u"\033[1m"
 _CYAN = u"\033[36m"
 _GREEN = u"\033[32m"
+_BLUE = u"\033[34m"
 _YELLOW = u"\033[33m"
 _MAGENTA = u"\033[35m"
 
@@ -86,13 +87,16 @@ def show(article, color=False):  # type: (str, bool) -> None
     print(_color_article(article) if color else article)
 
 
-def show_list(site, titles, color=False):
-    # type: (str, List[str], bool) -> None
-    """Show list of articles"""
+def show_list(site, titles, color=False, dates=None):
+    # type: (str, List[str], bool, Optional[List[str]]) -> None
+    """Show list of articles, with the date of each article if given"""
     header = u"The latest tutorials from {}".format(site)
     print(_style(header, _BOLD) if color else header)
     for article_id, title in enumerate(titles):
         number = u"{:>3}".format(article_id)
+        # Pad missing dates, so that the titles line up
+        date = u"{:<10}".format(dates[article_id]) if dates else u""
         if color:
             number, title = _style(number, _CYAN), _color_title(title)
-        print(u"{} {}".format(number, title))
+            date = _style(date, _BLUE) if date.strip() else date
+        print(u" ".join([number, date, title] if date else [number, title]))

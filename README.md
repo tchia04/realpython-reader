@@ -69,42 +69,43 @@ The Real Python Feed Reader is a command line application, named `realpython`. T
 
     $ realpython
     The latest tutorials from Real Python (https://realpython.com/)
-     0 How to Publish an Open-Source Python Package to PyPI
-     1 Python "while" Loops (Indefinite Iteration)
-     2 Writing Comments in Python (Guide)
-     3 Setting Up Python for Machine Learning on Windows
-     4 Python Community Interview With Michael Kennedy
-     5 Practical Text Classification With Python and Keras
-     6 Getting Started With Testing in Python
-     7 Python, Boto3, and AWS S3: Demystified
-     8 Python's range() Function (Guide)
-     9 Python Community Interview With Mike Grouchy
-    10 How to Round Numbers in Python
-    11 Building and Documenting Python REST APIs With Flask and Connexion – Part 2
-    12 Splitting, Concatenating, and Joining Strings in Python
-    13 Image Segmentation Using Color Spaces in OpenCV + Python
-    14 Python Community Interview With Mahdi Yusuf
-    15 Absolute vs Relative Imports in Python
-    16 Top 10 Must-Watch PyCon Talks
-    17 Logging in Python
-    18 The Best Python Books
-    19 Conditional Statements in Python
+      0 2018-09-19 Absolute vs Relative Imports in Python
+      1 2018-09-17 Top 10 Must-Watch PyCon Talks
+      2 2018-09-12 Logging in Python
+      3 2018-09-10 The Best Python Books
+      4 2018-09-05 Conditional Statements in Python
+      5 2018-09-03 Structuring Python Programs
+      6 2018-09-01 We're Celebrating 1 Million Page Views per Month!
+      7 2018-08-29 Python Pandas: Tricks & Features You May Not Know
+      8 2018-08-27 Python Community Interview With Mariatta Wijaya
+      9 2018-08-22 Primer on Python Decorators
+     10 2018-08-20 Sets in Python
+     11 2018-08-15 The Ultimate Guide to Django Redirects
+     12 2018-08-13 Advanced Git Tips for Python Developers
+     13 2018-08-08 Python Community Interview With Mike Driscoll
+     14 2018-08-06 Dictionaries in Python
+     15 2018-08-01 Socket Programming in Python (Guide)
+     16 2018-07-30 Python Code Quality: Tools & Best Practices
+     17 2018-07-25 Documenting Python Code: A Complete Guide
+     18 2018-07-23 Fast, Flexible, Easy and Intuitive: How to Speed Up Your Pandas Projects
+     19 2018-07-18 Lists and Tuples in Python
+
+The date next to each tutorial is when Real Python last updated it (in UTC). It is also shown at the top of the tutorial when you read it.
 
 To read one particular tutorial, call the program with the numerical ID of the tutorial as a parameter:
 
     $ realpython 0
-    # How to Publish an Open-Source Python Package to PyPI
+    # Absolute vs Relative Imports in Python
 
-    Python is famous for coming with batteries included. Sophisticated
-    capabilities are available in the standard library. You can find modules for
-    working with sockets, parsing CSV, JSON, and XML files, and working with
-    files and file paths.
+    Last updated: 2018-09-19
 
-    However great the packages included with Python are, there are many
-    fantastic projects available outside the standard library. These are most
-    often hosted at the Python Packaging Index (PyPI), historically known as the
-    Cheese Shop. At PyPI, you can find everything from Hello World to advanced
-    deep learning libraries.
+    If you've worked on a Python project that has more than one file, chances are
+    you've had to use an import statement before.
+
+    Even for Pythonistas with a couple of projects under their belt, imports can
+    be confusing! You're probably reading this because you'd like to gain a deeper
+    understanding of imports in Python, particularly absolute and relative
+    imports.
 
     [... The full text of the article ...]
 
@@ -118,7 +119,9 @@ You can also call the Real Python Feed Reader in your own Python code, by import
 
     >>> from reader import feed
     >>> feed.get_titles()
-    ['How to Publish an Open-Source Python Package to PyPI', ...]
+    ['Absolute vs Relative Imports in Python', ...]
+    >>> feed.get_dates()
+    ['2018-09-19', ...]
 
 
 

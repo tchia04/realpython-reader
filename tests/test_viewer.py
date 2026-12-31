@@ -37,6 +37,7 @@ def fake_feed(monkeypatch):
     """Avoid downloading the feed from web"""
     monkeypatch.setattr(feed, "get_site", lambda url: u"Real Python")
     monkeypatch.setattr(feed, "get_titles", lambda url: [u"pathlib"])
+    monkeypatch.setattr(feed, "get_dates", lambda url: [u"2018-09-19"])
 
 
 #
@@ -77,6 +78,30 @@ def test_plain_by_default(capsys):
     viewer.show(u"# Title\n\n    \n    code")
     viewer.show_list(u"Real Python", [u"pathlib"])
     assert ESC not in capsys.readouterr()[0]
+
+
+def test_show_list_dates(capsys):
+    """Test that dates are shown, and that titles line up if one is missing"""
+    viewer.show_list(u"Real Python", [u"a", u"b"], dates=[u"2018-09-19", u""])
+    lines = capsys.readouterr()[0].split(u"\n")
+    assert lines[1] == u"  0 2018-09-19 a"
+    assert lines[2] == u"  1            b"
+
+
+def test_show_list_dates_color(capsys):
+    """Test that dates are colored, but missing dates are not"""
+    dates = [u"2018-09-19", u""]
+    viewer.show_list(u"Real Python", [u"a", u"b"], dates=dates, color=True)
+    lines = capsys.readouterr()[0].split(u"\n")
+    assert lines[1] == u"\033[36m  0\033[0m \033[34m2018-09-19\033[0m a"
+    assert lines[2] == u"\033[36m  1\033[0m            b"
+
+
+def test_main_shows_dates(fake_feed, capsys, monkeypatch):
+    """Test that the command line program lists dates"""
+    monkeypatch.setattr(sys, "argv", ["realpython", "--no-color"])
+    main_module.main()
+    assert u"  0 2018-09-19 pathlib" in capsys.readouterr()[0]
 
 
 def test_show_list_color(capsys):

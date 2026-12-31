@@ -9,6 +9,8 @@ List the latest tutorials:
 
     $ realpython
 
+    The date next to each tutorial is when it was last updated (UTC).
+
 Read one tutorial:
 
     $ realpython <id>
@@ -81,7 +83,8 @@ def main():  # type: () -> None
     else:
         site = feed.get_site(url=url)
         titles = feed.get_titles(url=url)
-        viewer.show_list(site, titles, color=color)
+        dates = feed.get_dates(url=url)
+        viewer.show_list(site, titles, dates=dates, color=color)
 
 
 if __name__ == "__main__":

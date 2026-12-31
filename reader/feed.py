@@ -1,5 +1,6 @@
 """Interact with the Real Python feed"""
 # Standard library imports
+import time
 from typing import Dict, List  # noqa
 
 # Third party imports
@@ -25,6 +26,12 @@ def get_site(url=URL):  # type: (str) -> str
     return u"{info.title} ({info.link})".format(info=info)
 
 
+def _date(article):  # type: (feedparser.FeedParserDict) -> str
+    """Get date (UTC) an article was last updated, empty if it's unknown"""
+    updated = article.get("updated_parsed")
+    return time.strftime("%Y-%m-%d", updated) if updated else ""
+
+
 def get_article(article_id, links=False, url=URL):
     # type: (str, bool, str) -> str
     """Get article from feed with the given ID"""
@@ -47,10 +54,20 @@ def get_article(article_id, links=False, url=URL):
     to_text.ignore_links = not links
     text = to_text.handle(html)
 
-    return u"# {}\n\n{}".format(article.title, text)
+    # Show when the article was last updated below the title
+    date = _date(article)
+    updated = u"Last updated: {}\n\n".format(date) if date else u""
+
+    return u"# {}\n\n{}{}".format(article.title, updated, text)
 
 
 def get_titles(url=URL):  # type: (str) -> List[str]
     """List titles in feed"""
     articles = _feed(url).entries
     return [a.title for a in articles]
+
+
+def get_dates(url=URL):  # type: (str) -> List[str]
+    """List dates the articles in feed were last updated, as YYYY-MM-DD"""
+    articles = _feed(url).entries
+    return [_date(a) for a in articles]
